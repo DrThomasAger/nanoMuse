@@ -20,8 +20,8 @@ updates:
   # should not sit on one past its end of life again. @types/node follows Electron's Node,
   # Vite follows electron-vite's peer range, TypeScript's majors are a hand upgrade.
   - package-ecosystem: npm
-    # the Electron shell (npm), the dsh plugin (pnpm) and the docs site (npm)
-    directories: ["/harness/desktop", "/harness/dsh-nanomuse", "/website"]
+    # the Electron shell (npm) and the dsh plugin (pnpm)
+    directories: ["/harness/desktop", "/harness/dsh-nanomuse"]
     schedule:
       interval: monthly
     groups:
@@ -35,6 +35,22 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: npm
+    # the docs site (npm); VitePress 1.x pins vite@^5.4.14 so ignore vite until VitePress 2.x is stable
+    directory: /website
+    schedule:
+      interval: monthly
+    groups:
+      website:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "vite"
     labels: ["dependencies"]
     commit-message:
       prefix: chore
